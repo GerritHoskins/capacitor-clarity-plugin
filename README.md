@@ -137,10 +137,10 @@ as skipped; `verify:ios` fails explicitly to prevent a false verification claim.
 The automated web tests exercise the built bundle and real Microsoft wrapper
 against an inert document stub: no script is fetched and no telemetry is sent.
 
-## Verification status (2026-10-27)
+## Verification status (updated 2026-12-05)
 
 Verified on Windows: plugin TypeScript/Rollup/docgen build, ESLint/Prettier,
-eight web contract scenarios, Android debug/release plugin build and Android lint,
+the web contract scenarios, Android debug/release plugin build and Android lint,
 example production build, Android/iOS sync, and example debug APK compilation.
 
 An API 36 emulator initialized the SDK, emitted sessionStarted, returned a recording
@@ -155,8 +155,10 @@ and reported the emulator offline, even though the app launched and worked.
 Startup, bridge registration and the controls were verified separately in the
 emulator UI and Logcat.
 
-iOS compilation, SwiftLint, CocoaPods installation, and WKWebView replay remain
-unverified. Three moderate advisories were reported in the example's development
+Since 2026-12-05, GitHub CI compiles the iOS bridge with Xcode on macOS 15
+(Swift Package Manager, resolving Clarity 3.5.4) and runs SwiftLint with zero
+violations on every push and release tag. CocoaPods installation and WKWebView
+replay remain unverified. Three moderate advisories were reported in the example's development
 CLI chain (xcode/uuid); runtime-only npm audits for both packages reported zero.
 Dependency upgrades were not applied as a workaround.
 

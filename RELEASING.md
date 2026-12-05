@@ -15,10 +15,11 @@ Publishing an npm version, creating a release tag and creating a GitHub release
 are separate steps. CI validates changes; the GitHub Packages publishing workflow
 runs for v-prefixed tags after CI passes.
 
-Android builds and live SDK uploads have been verified locally. iOS compilation,
-SwiftLint, CocoaPods installation and replay remain unverified; 0.0.1 must describe
-iOS as experimental. GitHub CI validates web/package behavior on Node 22 and 24
-and builds the Android library.
+Android builds and live SDK uploads have been verified locally. GitHub CI
+validates web/package behavior on Node 22 and 24, builds the Android library, and
+on macOS compiles the iOS bridge (Swift Package Manager) and runs SwiftLint.
+CocoaPods installation and iOS replay remain unverified; 0.0.1 must describe iOS
+as experimental.
 
 ## Local release checks
 
