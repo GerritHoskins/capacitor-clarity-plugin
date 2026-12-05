@@ -11,9 +11,7 @@ import com.microsoft.clarity.ClarityConfig;
 import com.microsoft.clarity.models.ApplicationFramework;
 import com.microsoft.clarity.models.LogLevel;
 import java.lang.ref.WeakReference;
-import java.util.Locale;
 import kotlin.Unit;
-import org.json.JSONArray;
 import org.json.JSONObject;
 
 @CapacitorPlugin(name = "Clarity")
@@ -42,44 +40,26 @@ public class ClarityPlugin extends Plugin {
         });
     }
 
-    private String text(Object value, String name, int max) {
-        if (!(value instanceof String) || ((String) value).trim().isEmpty() || ((String) value).length() > max) {
-            throw new IllegalArgumentException(name + " must be a nonblank string of 1–" + max + " UTF-16 code units.");
-        }
-        return (String) value;
-    }
-
-    private String text(PluginCall call, String name) {
-        return text(call.getData().opt(name), name, 255);
-    }
-
-    private boolean bool(PluginCall call, String name, Boolean fallback) {
-        Object value = call.getData().opt(name);
-        if (value == null && fallback != null) return fallback;
-        if (!(value instanceof Boolean)) throw new IllegalArgumentException(name + " must be a boolean.");
-        return (Boolean) value;
+    private static String text(PluginCall call, String name) {
+        return ClarityArgs.text(call.getData().opt(name), name);
     }
 
     // User-selected policy: every false SDK command result rejects consistently.
-    private boolean accepted(PluginCall call, Boolean result) {
+    static boolean accepted(PluginCall call, Boolean result) {
         if (Boolean.TRUE.equals(result)) return true;
         call.reject("Clarity did not accept " + call.getMethodName() + ".", "CLARITY_SDK_REJECTED");
         return false;
     }
 
-    private void resolve(PluginCall call, Boolean result) {
+    static void resolve(PluginCall call, Boolean result) {
         if (accepted(call, result)) call.resolve();
     }
 
     @PluginMethod
     public void initialize(PluginCall call) {
         onMain(call, false, () -> {
-            String projectId = text(call, "projectId");
-            if (!projectId.matches("[a-zA-Z0-9]+")) throw new IllegalArgumentException("projectId must be alphanumeric.");
-            Object rawLevel = call.getData().opt("logLevel");
-            String level = rawLevel == null ? "none" : text(rawLevel, "logLevel", 255);
-            if (!level.matches("verbose|debug|info|warning|error|none")) throw new IllegalArgumentException("Invalid logLevel.");
-            LogLevel logLevel = LogLevel.valueOf(level.substring(0, 1).toUpperCase(Locale.ROOT) + level.substring(1));
+            String projectId = ClarityArgs.projectId(call.getData().opt("projectId"));
+            LogLevel logLevel = ClarityArgs.logLevel(call.getData().opt("logLevel"));
             if (initialized) {
                 call.reject("Clarity is already initialized.", "ALREADY_INITIALIZED");
                 return;
@@ -121,32 +101,19 @@ public class ClarityPlugin extends Plugin {
     public void setCustomTag(PluginCall call) {
         onMain(call, true, () -> {
             String key = text(call, "key");
-            Object value = call.getData().opt("value");
-            String[] values;
-            if (value instanceof JSONArray) {
-                JSONArray array = (JSONArray) value;
-                if (array.length() == 0) throw new IllegalArgumentException("value must contain at least one string.");
-                values = new String[array.length()];
-                for (int index = 0; index < array.length(); index++) values[index] = text(array.opt(index), "value", 255);
-            } else {
-                values = new String[] { text(value, "value", 255) };
-            }
+            String[] values = ClarityArgs.tagValues(call.getData().opt("value"));
             resolve(call, Clarity.setCustomTag(key, values));
         });
     }
 
     @PluginMethod
     public void sendCustomEvent(PluginCall call) {
-        onMain(call, true, () -> resolve(call, Clarity.sendCustomEvent(text(call.getData().opt("name"), "name", 254))));
+        onMain(call, true, () -> resolve(call, Clarity.sendCustomEvent(ClarityArgs.text(call.getData().opt("name"), "name", 254))));
     }
 
     @PluginMethod
     public void setCurrentScreenName(PluginCall call) {
-        onMain(call, true, () -> {
-            Object value = call.getData().opt("name");
-            String name = value == JSONObject.NULL ? null : text(value, "name", 255);
-            resolve(call, Clarity.setCurrentScreenName(name));
-        });
+        onMain(call, true, () -> resolve(call, Clarity.setCurrentScreenName(ClarityArgs.screenName(call.getData().opt("name")))));
     }
 
     @PluginMethod
@@ -195,6 +162,10 @@ public class ClarityPlugin extends Plugin {
 
     @PluginMethod
     public void consent(PluginCall call) {
-        onMain(call, true, () -> resolve(call, Clarity.consent(bool(call, "adsStorage", false), bool(call, "analyticsStorage", null))));
+        onMain(call, true, () -> {
+            boolean ads = ClarityArgs.bool(call.getData().opt("adsStorage"), "adsStorage", false);
+            boolean analytics = ClarityArgs.bool(call.getData().opt("analyticsStorage"), "analyticsStorage", null);
+            resolve(call, Clarity.consent(ads, analytics));
+        });
     }
 }

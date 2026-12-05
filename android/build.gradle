@@ -55,6 +55,9 @@ dependencies {
     implementation project(':capacitor-android')
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
     testImplementation "junit:junit:$junitVersion"
+    // android.jar ships org.json as throwing stubs; unit tests need the real one.
+    testImplementation 'org.json:json:20240303'
+    testImplementation 'org.mockito:mockito-core:5.14.2'
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
 }
