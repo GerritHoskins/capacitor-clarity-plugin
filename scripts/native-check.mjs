@@ -10,7 +10,8 @@ if (macOnly && process.platform !== 'darwin') {
 }
 const commands = {
   android: [
-    process.platform === 'win32' ? 'gradlew.bat' : './gradlew',
+    // Explicit path: cmd skips the cwd when NoDefaultCurrentDirectoryInExePath is set.
+    process.platform === 'win32' ? '.\\gradlew.bat' : './gradlew',
     ['clean', 'build', 'test', '--console=plain'],
     'android',
   ],
