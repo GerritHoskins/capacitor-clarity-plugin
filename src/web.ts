@@ -5,6 +5,16 @@ import ClaritySDK from '@microsoft/clarity';
 import type { ClarityPlugin, InitializeOptions } from './definitions';
 import { boolean, invalid, logLevel, tagValues, text } from './validation';
 
+// randomUUID exists only in secure contexts; getRandomValues works everywhere.
+function anonymousId(): string {
+  if (typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+  const bytes = window.crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
 export class ClarityWeb extends WebPlugin implements ClarityPlugin {
   private projectId?: string;
   private customUserId?: string;
@@ -41,7 +51,7 @@ export class ClarityWeb extends WebPlugin implements ClarityPlugin {
     const id = text(options?.customSessionId, 'customSessionId');
     this.requireInitialized();
     // identify requires a user ID. Keep the same anonymous ID for this page.
-    const userId = this.customUserId ?? window.crypto.randomUUID();
+    const userId = this.customUserId ?? anonymousId();
     ClaritySDK.identify(userId, id);
     this.customUserId = userId;
     this.customSessionId = id;
