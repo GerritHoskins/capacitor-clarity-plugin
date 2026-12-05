@@ -53,3 +53,21 @@ jobs:
           cache: gradle
       - run: npm ci
       - run: npm run verify:android
+
+  ios:
+    name: iOS library
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # The npm wrapper only warns when SwiftLint is missing, so require it here.
+      - run: command -v swiftlint || brew install swiftlint
+      - run: swiftlint version
+      - run: node scripts/native-check.mjs swiftlint
+      - run: npm run verify:ios
