@@ -5,6 +5,7 @@
 - Web: `setCustomSessionId` no longer throws on insecure origins where
   `crypto.randomUUID` is unavailable.
 - CI: a macOS job compiles the iOS bridge and runs SwiftLint.
+- iOS: require Clarity SDK 4.1.2 or later 4.x (was 3.5.4+ 3.x).
 
 ## 0.0.1 — 2026-10-27
 

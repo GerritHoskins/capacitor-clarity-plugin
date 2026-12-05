@@ -13,6 +13,6 @@ Pod::Spec.new do |s|
   s.source_files = 'ios/Sources/**/*.{swift,h,m,c,cc,mm,cpp}'
   s.ios.deployment_target = '15.0'
   s.dependency 'Capacitor', '~> 8.0'
-  s.dependency 'Clarity', '~> 3.5', '>= 3.5.4'
+  s.dependency 'Clarity', '~> 4.1', '>= 4.1.2'
   s.swift_version = '5.1'
 end

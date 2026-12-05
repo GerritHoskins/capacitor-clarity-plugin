@@ -9,7 +9,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", from: "8.0.0"),
-        .package(url: "https://github.com/microsoft/clarity-apps", from: "3.5.4")
+        .package(url: "https://github.com/microsoft/clarity-apps", from: "4.1.2")
     ],
     targets: [
         .target(

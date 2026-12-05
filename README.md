@@ -22,7 +22,7 @@ in the consuming project and authenticate with read:packages access before insta
 | Platform | Implementation | Limitations |
 | --- | --- | --- |
 | Android | Clarity 3.10.0, Ionic framework mode | Capacitor builds on API 24+; Clarity data requires API 29+. |
-| iOS | Clarity >=3.5.4 <4, Ionic framework mode | **Experimental**. Capacitor targets iOS 15+; Clarity data requires iOS 16+. WKWebView replay quality is unverified. |
+| iOS | Clarity >=4.1.2 <5, Ionic framework mode | **Experimental**. Capacitor targets iOS 15+; Clarity data requires iOS 16+. WKWebView replay quality is unverified. |
 | Web | @microsoft/clarity 1.0.2 | Identity, tags, events, screen tag and consent. Native session/capture APIs and sessionStarted are unavailable. |
 
 Microsoft's Cordova/Ionic support matrix covers Android only. The iOS bridge
@@ -156,7 +156,7 @@ Startup, bridge registration and the controls were verified separately in the
 emulator UI and Logcat.
 
 Since 2026-12-05, GitHub CI compiles the iOS bridge with Xcode on macOS 15
-(Swift Package Manager, resolving Clarity 3.5.4) and runs SwiftLint with zero
+(Swift Package Manager, resolving Clarity 4.x) and runs SwiftLint with zero
 violations on every push and release tag. CocoaPods installation and WKWebView
 replay remain unverified. Three moderate advisories were reported in the example's development
 CLI chain (xcode/uuid); runtime-only npm audits for both packages reported zero.
