@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.0.2 — 2026-12-05
 
 - Web: `setCustomSessionId` no longer throws on insecure origins where
   `crypto.randomUUID` is unavailable.

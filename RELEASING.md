@@ -9,7 +9,7 @@ experimental status visible in release notes and the README.
 
 ## Current state
 
-The prepared version is 0.0.1. The source repository is
+The prepared version is 0.0.2. The source repository is
 https://github.com/GerritHoskins/capacitor-clarity-plugin, configured as origin.
 Publishing an npm version, creating a release tag and creating a GitHub release
 are separate steps. CI validates changes; the GitHub Packages publishing workflow
@@ -18,7 +18,7 @@ runs for v-prefixed tags after CI passes.
 Android builds and live SDK uploads have been verified locally. GitHub CI
 validates web/package behavior on Node 22 and 24, builds the Android library, and
 on macOS compiles the iOS bridge (Swift Package Manager) and runs SwiftLint.
-CocoaPods installation and iOS replay remain unverified; 0.0.1 must describe iOS
+CocoaPods installation and iOS replay remain unverified; releases must describe iOS
 as experimental.
 
 ## Local release checks
@@ -37,7 +37,7 @@ npm pack
 ```
 
 The final command creates
-`gerrithoskins-capacitor-clarity-plugin-0.0.1.tgz` locally. It does not publish.
+`gerrithoskins-capacitor-clarity-plugin-0.0.2.tgz` locally. It does not publish.
 The prepare hook builds compiled JavaScript and types before packing and when
 npm installs this repository through a Git URL. Registry/tarball consumers use the
 included build outputs and do not need the plugin's development toolchain.
@@ -65,18 +65,18 @@ For an authorized release:
 4. Tag the same reviewed commit and push the tag:
 
    ```sh
-   git tag -a v0.0.1 -m "Release 0.0.1"
-   git push origin v0.0.1
+   git tag -a v0.0.2 -m "Release 0.0.2"
+   git push origin v0.0.2
    ```
 
-5. Create a GitHub release for v0.0.1 with the 0.0.1 changelog and explicit iOS
+5. Create a GitHub release for v0.0.2 with the 0.0.2 changelog and explicit iOS
    limitations. Optionally attach the verified npm tarball.
 
 The v-prefixed tag matches the CocoaPods source declaration. After the source and
 tag exist, consumers can install directly from GitHub:
 
 ```sh
-npm install github:gerrithoskins/capacitor-clarity-plugin#v0.0.1
+npm install github:gerrithoskins/capacitor-clarity-plugin#v0.0.2
 npx cap sync
 ```
 
@@ -88,7 +88,7 @@ Check that the exact version is unused:
 
 ```sh
 npm whoami
-npm view @gerrithoskins/capacitor-clarity-plugin@0.0.1 version
+npm view @gerrithoskins/capacitor-clarity-plugin@0.0.2 version
 ```
 
 A registry 404 means that version was not found; authentication or network errors
@@ -111,7 +111,7 @@ No npm token is stored in the repository.
 After publishing, verify and test the actual registry package:
 
 ```sh
-npm view @gerrithoskins/capacitor-clarity-plugin@0.0.1 version dist.integrity
+npm view @gerrithoskins/capacitor-clarity-plugin@0.0.2 version dist.integrity
 ```
 
 For later versions, update package.json, both lockfiles' parent-package metadata,
@@ -120,7 +120,7 @@ new version rather than trying to replace an existing release.
 
 ## GitHub Packages
 
-Push a reviewed v-prefixed version tag, such as v0.0.1. The
+Push a reviewed v-prefixed version tag, such as v0.0.2. The
 Publish GitHub package workflow first runs the reusable CI checks, then publishes
 the matching package version to https://npm.pkg.github.com using the repository's
 GITHUB_TOKEN with packages:write permission. It verifies the registry version and
@@ -140,7 +140,7 @@ Authenticate to GitHub Packages with an account/token that has read:packages
 access, then install:
 
 ```sh
-npm install @gerrithoskins/capacitor-clarity-plugin@0.0.1
+npm install @gerrithoskins/capacitor-clarity-plugin@0.0.2
 npx cap sync
 ```
 
