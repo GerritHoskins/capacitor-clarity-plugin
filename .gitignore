@@ -75,3 +75,6 @@ captures
 
 # Local npm release archives
 *.tgz
+
+# Local agent tooling state
+.ruv-swarm/
